@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DermAI — Skin Disease Detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body>
+
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <div class="page">
+
+    <nav class="nav">
+      <div class="nav-logo">
+        <span class="logo-dot"></span>
+        DermAI
+      </div>
+      <div class="nav-badge">CNN · Deep Learning</div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-eyebrow">AI-Powered Dermatology</div>
+      <h1 class="hero-title">Skin Disease<br/><span class="hero-accent">Detection</span></h1>
+      <p class="hero-sub">Upload a dermoscopic image. Our CNN analyses it against 7 HAM10000 disease categories instantly.</p>
+      <div class="stat-row">
+        <div class="stat"><span class="stat-num">7</span><span class="stat-label">Disease Classes</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-num">10k+</span><span class="stat-label">Training Images</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-num">CNN</span><span class="stat-label">Architecture</span></div>
+      </div>
+    </section>
+
+    <section class="upload-section">
+      <div class="upload-card">
+
+        {% if error %}
+        <div class="error-box">
+          <span>⚠ {{ error }}</span>
+        </div>
+        {% endif %}
+
+        <form action="/predict" method="POST" enctype="multipart/form-data">
+          <div class="drop-zone" id="dropZone">
+            <div class="drop-inner">
+              <div class="drop-icon-wrap">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+              </div>
+              <p class="drop-title">Drop your image here</p>
+              <p class="drop-hint">JPG, PNG supported</p>
+              <div class="drop-btn">Browse Files</div>
+            </div>
+            <input type="file" name="file" id="fileInput" accept="image/*" required/>
+          </div>
+
+          <div class="preview-wrap" id="previewWrap" style="display:none">
+            <div class="preview-inner">
+              <img id="preview" src="" alt="Preview"/>
+              <div class="preview-overlay">
+                <button type="button" class="remove-btn" id="removeBtn">✕ Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-analyse">
+            <span>Analyse Image</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="disease-list">
+        <p class="disease-list-label">Detectable Conditions</p>
+        <div class="chips">
+          <span class="chip">Actinic Keratoses</span>
+          <span class="chip">Basal Cell Carcinoma</span>
+          <span class="chip">Benign Keratosis</span>
+          <span class="chip">Dermatofibroma</span>
+          <span class="chip">Melanoma</span>
+          <span class="chip">Melanocytic Nevi</span>
+          <span class="chip">Vascular Lesions</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>DermAI — For educational use only</span>
+      <span class="footer-sep">·</span>
+      <span>Always consult a certified dermatologist</span>
+    </footer>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
